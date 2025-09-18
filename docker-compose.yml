@@ -1,0 +1,35 @@
+services:
+  website:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: dev # Cambia a 'prod' para producción
+    env_file:
+      - .env
+    networks:
+      - canary-net
+    ports:
+      - "8080:80"
+    volumes:
+      - ./:/var/www/html
+      - /var/www/html/vendor
+  database:
+    image: mariadb:10.11
+    container_name: database
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: canary
+      MYSQL_DATABASE: otservbr-global
+      MYSQL_USER: canary
+      MYSQL_PASSWORD: canary
+    volumes:
+      - db_data:/var/lib/mysql
+    networks:
+      - canary-net
+
+volumes:
+  db_data:
+
+networks:
+  canary-net:
+    external: true

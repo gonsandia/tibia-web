@@ -22,6 +22,7 @@ cypress/screenshots
 # created by release.sh
 releases
 tmp
+data
 
 config.local.php
 
